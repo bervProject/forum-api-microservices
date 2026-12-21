@@ -22,8 +22,12 @@ builder.Services.AddHttpClient();
 builder.Services.Configure<ForumApiDatabaseSettings>(builder.Configuration.GetSection("ForumApiDatabase"));
 builder.Services.Configure<AuthServiceSettings>(builder.Configuration.GetSection("AuthServiceSettings"));
 builder.Services.AddSingleton<IThreadRepository, ThreadRepository>();
+builder.Services.AddSingleton<IUpvoteRepository, UpvoteRepository>();
+builder.Services.AddSingleton<ICommentRepository, CommentRepository>();
 builder.Services.AddTransient<IAuthService, AuthService>();
 builder.Services.AddScoped<IThreadServices, ThreadServices>();
+builder.Services.AddScoped<IUpvoteServices, UpvoteServices>();
+builder.Services.AddScoped<ICommentServices, CommentServices>();
 builder.Services.AddHostedService<IndexCreationService>();
 builder.Services.AddOpenTelemetry()
     .WithTracing(tracerProviderBuilder =>
@@ -67,19 +71,19 @@ app.MapGet("/threads", async ([FromServices] IThreadServices threadServices, [Fr
 })
 .WithName("GetThreads");
 
-app.MapGet("/threads/{id}", async ([FromServices] IThreadServices threadServices, Guid id) =>
+app.MapGet("/threads/{id:guid}", async ([FromServices] IThreadServices threadServices, Guid id) =>
 {
     return await threadServices.GetThreadById(id);
 })
 .WithName("GetThreadById");
 
-app.MapGet("/threads/search", async ([FromServices] IThreadServices threadServices, string keyword) =>
+app.MapGet("/threads/search", async ([FromServices] IThreadServices threadServices, string? keyword) =>
 {
     return await threadServices.SearchThreads(keyword);
 })
 .WithName("SearchThreads");
 
-app.MapGet("/threads/user/{id}", async ([FromServices] IThreadServices threadServices, Guid id) =>
+app.MapGet("/threads/user/{id:guid}", async ([FromServices] IThreadServices threadServices, Guid id) =>
 {
     return await threadServices.GetThreadsByUserId(id);
 })
@@ -91,18 +95,64 @@ app.MapPost("/threads", async ([FromServices] IThreadServices threadServices, Th
 })
 .WithName("CreateThread");
 
-app.MapPut("/threads/{id}", async ([FromServices] IThreadServices threadServices, Guid id, [FromBody] Threads thread) =>
+app.MapPut("/threads/{id:guid}", async ([FromServices] IThreadServices threadServices, Guid id, [FromBody] Threads thread) =>
 {
     return await threadServices.Update(id, thread);
 })
 .WithName("UpdateThread");
 
-app.MapDelete("/threads/{id}", async ([FromServices] IThreadServices threadServices, Guid id) =>
+app.MapDelete("/threads/{id:guid}", async ([FromServices] IThreadServices threadServices, Guid id) =>
 {
     await threadServices.Delete(id);
     return Results.Ok();
 })
 .WithName("DeleteThread");
+
+app.MapPost("/threads/{id:guid}/upvotes", async ([FromServices] IUpvoteServices upvoteServices, Guid id, HttpRequest request) =>
+{
+    return await upvoteServices.Add(id, request);
+})
+.WithName("UpvoteThread");
+
+app.MapDelete("/threads/{id:guid}/upvotes", async ([FromServices] IUpvoteServices upvoteServices, Guid id, HttpRequest request) =>
+{
+    return await upvoteServices.Remove(id, request);
+})
+.WithName("RemoveThreadUpvote");
+
+app.MapGet("/threads/popular", async ([FromServices] IUpvoteServices upvoteServices, [FromQuery] int limit, [FromQuery] int page) =>
+{
+    var paginated = new Paginated
+    {
+        Limit = limit,
+        Page = page,
+    };
+    return await upvoteServices.GetPopular(paginated);
+})
+.WithName("GetPopularThreads");
+
+app.MapPost("/threads/{id:guid}/comments", async ([FromServices] ICommentServices commentServices, Guid id, [FromBody] Comments comment, HttpRequest request) =>
+{
+    return await commentServices.Insert(id, comment, request);
+})
+.WithName("CreateComment");
+
+app.MapGet("/threads/{id:guid}/comments", async ([FromServices] ICommentServices commentServices, Guid id, [FromQuery] int limit, [FromQuery] int page) =>
+{
+    var paginated = new Paginated
+    {
+        Limit = limit,
+        Page = page,
+    };
+    return await commentServices.GetByThreadId(id, paginated);
+})
+.WithName("GetThreadComments");
+
+app.MapDelete("/threads/{id:guid}/comments/{commentId:guid}", async ([FromServices] ICommentServices commentServices, Guid id, Guid commentId, HttpRequest request) =>
+{
+    return await commentServices.Delete(id, commentId, request);
+})
+.WithName("DeleteComment");
 
 app.Run();
 

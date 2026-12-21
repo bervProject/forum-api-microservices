@@ -24,4 +24,6 @@ public class Comments
     [Required]
     [Indexed]
     public Guid AuthorId { get; set; }
+    [BsonIgnore]
+    public Users? User { get; set; }
 }

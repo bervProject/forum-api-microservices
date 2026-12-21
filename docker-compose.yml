@@ -93,6 +93,8 @@ services:
       - redis
     environment:
       ForumApiDatabase__ConnectionString: mongodb://root:secretpass@mongodb:27017
+      ForumApiDatabase__CommentsCollectionName: Comments
+      ForumApiDatabase__ThreadUpvotesCollectionName: ThreadUpvotes
       RedisConnectionString: redis://redis:6379
       AuthServiceSettings__AuthServiceVerify: http://auth-services:5000/auth/verify
       OTEL_EXPORTER_JAEGER_ENDPOINT: http://jaeger:14268/api/traces
