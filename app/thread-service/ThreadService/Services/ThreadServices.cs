@@ -30,9 +30,14 @@ public class ThreadServices : IThreadServices
         return await _threadRepository.GetThreads(paginated);
     }
 
-    public async Task<List<Threads>> SearchThreads(string keyword)
+    public async Task<IResult> SearchThreads(string? keyword)
     {
-        return await _threadRepository.SearchThreads(keyword);
+        if (string.IsNullOrWhiteSpace(keyword))
+        {
+            return Results.BadRequest(new { error = "The keyword query parameter is required." });
+        }
+        var threads = await _threadRepository.SearchThreads(keyword);
+        return Results.Ok(threads);
     }
 
 

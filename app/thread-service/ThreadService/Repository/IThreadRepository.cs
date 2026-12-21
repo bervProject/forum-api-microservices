@@ -11,4 +11,5 @@ public interface IThreadRepository
     Task<Threads?> Insert(Threads thread);
     Task<Threads?> Update(Guid id, Threads thread);
     Task Delete(Guid id);
+    Task<bool> Exists(Guid id);
 }

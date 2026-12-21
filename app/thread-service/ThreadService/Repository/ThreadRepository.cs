@@ -85,6 +85,11 @@ public class ThreadRepository : IThreadRepository
         await _threadsCollection.DeleteOneAsync(x => x.Id == id);
     }
 
+    public async Task<bool> Exists(Guid id)
+    {
+        return await _threadsCollection.Find(x => x.Id == id).AnyAsync();
+    }
+
     private async Task<List<Threads>> populateThreads(List<Threads> threads)
     {
         var userIds = threads.Select(x => x.AuthorId).Distinct();

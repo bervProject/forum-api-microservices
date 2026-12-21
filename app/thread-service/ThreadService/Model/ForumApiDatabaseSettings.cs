@@ -7,4 +7,5 @@ public class ForumApiDatabaseSettings
     public string UsersCollectionName { get; set; } = null!;
     public string ThreadsCollectionName { get; set; } = null!;
     public string CommentsCollectionName { get; set; } = null!;
+    public string ThreadUpvotesCollectionName { get; set; } = null!;
 }

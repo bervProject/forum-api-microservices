@@ -1,0 +1,71 @@
+name: "Publish Images"
+on:
+  push:
+    tags:
+      - "v*"
+permissions:
+  contents: read
+  packages: write
+jobs:
+  ghcr:
+    runs-on: ubuntu-26.04
+    name: GHCR ${{ matrix.service }}
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [auth-service, user-service, thread-service]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Compute image name
+        id: image
+        run: echo "name=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/forum-api-${{ matrix.service }}" >> "$GITHUB_OUTPUT"
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/metadata-action@v5
+        id: meta
+        with:
+          images: ${{ steps.image.outputs.name }}
+          tags: |
+            type=ref,event=tag
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: ./app/${{ matrix.service }}
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+  ecr:
+    if: ${{ vars.ECR_ENABLED == 'true' }}
+    needs: ghcr
+    runs-on: ubuntu-26.04
+    name: ECR ${{ matrix.service }}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [auth-service, user-service, thread-service]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - uses: aws-actions/amazon-ecr-login@v2
+      - uses: docker/metadata-action@v5
+        id: meta
+        with:
+          images: ${{ vars.ECR_REGISTRY }}/forum-api-${{ matrix.service }}
+          tags: |
+            type=ref,event=tag
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: ./app/${{ matrix.service }}
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}

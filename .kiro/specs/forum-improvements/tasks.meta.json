@@ -1,0 +1,567 @@
+{
+  "pbtResults": {
+    "6.3 Write property test for upvote round trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1797865115788
+    },
+    "6.5 Write property test for popular pagination": {
+      "status": "passed",
+      "lastRunTimestamp": 1797865253807
+    },
+    "6.11 Write property test for blank search keywords": {
+      "status": "passed",
+      "lastRunTimestamp": 1797865334209
+    },
+    "6.7 Write property test for invalid paging": {
+      "status": "passed",
+      "lastRunTimestamp": 1797865696247
+    },
+    "6.9 Write property test for blank comments": {
+      "status": "passed",
+      "lastRunTimestamp": 1797865724108
+    },
+    "6.8 Write property test for comment author": {
+      "status": "passed",
+      "lastRunTimestamp": 1797865729763
+    }
+  },
+  "executionHistory": {
+    "1.1 Add `ThreadUpvotesCollectionName` to `ForumApiDatabaseSettings`, set it and `CommentsCollectionName` in `appsettings.json` and the `thread-services` block of `docker-compose.yml`": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862944122
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862958275
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797863085209
+      }
+    ],
+    "1.2 Add the `PopularThread` model and a shared paging validator": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862944605
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862959841
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797863085745
+      }
+    ],
+    "1.3 Extend `IndexCreationService` with the unique `(ThreadId, AuthorId)` index on upvotes, a `ThreadId` index on upvotes, and a `ThreadId` index on comments": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862944822
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797863092408
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797863331978
+      }
+    ],
+    "2.1 Add `Exists(Guid id)` to `IThreadRepository` and `ThreadRepository`": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862945022
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797863093974
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797863332331
+      }
+    ],
+    "2.2 Implement `IUpvoteRepository` and `UpvoteRepository` (idempotent upsert, remove, popular aggregation with `(count desc, id asc)` order and zero-upvote threads appended)": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862945142
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797863338456
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797863428780
+      }
+    ],
+    "2.3 Implement `ICommentRepository` and `CommentRepository` (get by id, insert, list by thread with paging, delete)": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862945333
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797863340871
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797863430988
+      }
+    ],
+    "3.1 Implement `IUpvoteServices` and `UpvoteServices` with token verification, thread existence checks, and popular listing": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862945639
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797863437742
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797863919435
+      }
+    ],
+    "3.2 Implement `ICommentServices` and `CommentServices` with token verification, text validation, same-thread `ReplyId` check, author-only delete, and listing": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862945865
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797863440033
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797863919872
+      }
+    ],
+    "3.3 Reject blank keywords in `ThreadServices.SearchThreads` with HTTP 400 and keep empty results as HTTP 200": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862946181
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797863441528
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797863922575
+      }
+    ],
+    "4.1 Register the new repositories and services, and map the upvote, popular, and comment routes with Guid-constrained `{id}` segments": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862946421
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797863929468
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797864178474
+      }
+    ],
+    "5. Checkpoint": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862946598
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797864183868
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797864199558
+      }
+    ],
+    "6.1 Create `ThreadService.Tests` (xUnit, FsCheck.Xunit, Testcontainers.MongoDb), add it to `thread-service.sln`, and extend `.github/workflows/thread.yml` to run `dotnet test`": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862946707
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797864206233
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797864762925
+      }
+    ],
+    "6.2 Write property test for upvote idempotence": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862946846
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797864771013
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797865267543
+      }
+    ],
+    "6.3 Write property test for upvote round trip": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862946969
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797864773295
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797865269209
+      }
+    ],
+    "6.4 Write property test for popular ordering": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862947098
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797864776426
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797865270550
+      }
+    ],
+    "6.5 Write property test for popular pagination": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862947220
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797864780062
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797865270738
+      }
+    ],
+    "6.6 Write property test for popular counts": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862947341
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797864781883
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797865270968
+      }
+    ],
+    "6.7 Write property test for invalid paging": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862947469
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797865277064
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797865798982
+      }
+    ],
+    "6.8 Write property test for comment author": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862947592
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797865280002
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797865801479
+      }
+    ],
+    "6.9 Write property test for blank comments": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862947730
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797865283883
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797865801793
+      }
+    ],
+    "6.10 Write property test for comment listing": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862947847
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797865284166
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797865802084
+      }
+    ],
+    "6.11 Write property test for blank search keywords": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862947977
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797865287051
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797865802934
+      }
+    ],
+    "6.12 Write example tests for 401, 403, 404 responses, cross-thread `ReplyId`, and search matching with author data": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862948128
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797865341039
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797865804822
+      }
+    ],
+    "7.1 Add `.github/workflows/publish.yml` that builds and pushes the three service images to GHCR on `v*` tags with `packages: write`": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862948246
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862961986
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797863086549
+      }
+    ],
+    "7.2 Add a separate ECR job gated on `vars.ECR_ENABLED == 'true'`, using secrets and variables for credentials and registry": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862948377
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797863096119
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797863331495
+      }
+    ],
+    "8.1 Write `docs/database.md` with a Mermaid `erDiagram` and the Redis token keys used by Auth Service": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862948513
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862963652
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797863087137
+      }
+    ],
+    "8.2 Write `docs/deployment.md` covering environment variables, GHCR/ECR pulls, a compose example with published images, auth verify wiring, and secret replacement": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862948639
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797863098221
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797863329664
+      }
+    ],
+    "8.3 Update `README.md` with a ports table, infra-only and full-stack steps, an end-to-end curl flow, a local-only credentials note, and links to the diagram and deployment guide": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862948774
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797864207385
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797864763304
+      }
+    ],
+    "9. Final checkpoint": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797862948905
+      },
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797865809689
+      }
+    ],
+    "7. Publish workflow": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797863331693
+      }
+    ],
+    "1. Configuration, models, and indexes in Thread Service": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797863332115
+      }
+    ],
+    "2. Repositories": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797863431161
+      }
+    ],
+    "3. Services": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797863922775
+      }
+    ],
+    "4. Endpoints and wiring in `Program.cs`": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797864179544
+      }
+    ],
+    "8. Documentation": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797864763432
+      }
+    ],
+    "6. Tests": [
+      {
+        "executionId": "89a169ce-9024-41f7-b634-9d7999d19abc",
+        "chatSessionId": "sess_5f74c886-ecb2-4b64-9812-1f8bb3cae513",
+        "timestamp": 1797865805037
+      }
+    ]
+  }
+}
