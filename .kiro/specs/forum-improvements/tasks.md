@@ -87,7 +87,7 @@ Implement upvotes, popular threads, comments, and search validation in the Threa
   - [x] 8.3 Update `README.md` with a ports table, infra-only and full-stack steps, an end-to-end curl flow, a local-only credentials note, and links to the diagram and deployment guide
     - _Requirements: 7.3, 8.1, 8.2, 8.3, 8.4, 8.5_
 
-- [-] 9. Final checkpoint
+- [x] 9. Final checkpoint
   - Run `dotnet build` and `dotnet test` in `app/thread-service` and `docker compose build` at the root. Ask the user if questions arise.
 
 ## Task Dependency Graph
